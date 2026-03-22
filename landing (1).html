@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenOffOn — 9 способов заработка</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pearl:#f5f0fa;
+  --lav-light:#e8dff5;
+  --lav:#c4a8e8;
+  --lav-deep:#9b72cf;
+  --lilac:#b89bdc;
+  --violet:#7c4dbd;
+  --violet-dark:#5c3490;
+  --gold:#c9a96e;
+  --gold-light:#e8d5a8;
+  --text-dark:#1a1020;
+  --text-mid:#4a3a5e;
+  --text-muted:#9280aa;
+  --glass:rgba(255,255,255,0.55);
+  --glass-b:rgba(255,255,255,0.75);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0e0814;color:var(--text-dark);font-family:'Jost',sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+
+/* BG */
+.pg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%,rgba(180,140,240,.28) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%,rgba(200,160,255,.22) 0%,transparent 55%),
+    linear-gradient(160deg,#f0ebfa 0%,#e8dff7 30%,#ddd0f0 60%,#f2ecfb 100%)}
+.pg::before{content:'';position:absolute;width:600px;height:600px;top:-100px;left:-150px;
+  background:radial-gradient(circle,rgba(255,255,255,.6) 0%,rgba(200,170,240,.2) 40%,transparent 70%);
+  border-radius:50%;filter:blur(60px);animation:f1 18s ease-in-out infinite}
+.pg::after{content:'';position:absolute;width:500px;height:500px;bottom:10%;right:-100px;
+  background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(180,140,220,.25) 40%,transparent 70%);
+  border-radius:50%;filter:blur(50px);animation:f2 22s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-40px)}}
+
+.wrap{position:relative;z-index:1}
+.container{max-width:820px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.1}
+
+/* EYEBROW */
+.eyebrow{display:inline-block;font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--violet);background:rgba(180,140,240,.12);
+  border:1px solid rgba(180,140,240,.3);padding:6px 16px;border-radius:100px;margin-bottom:26px}
+
+/* BUTTONS */
+.btn{display:inline-block;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,var(--violet-dark) 0%,var(--lav-deep) 60%,var(--lilac) 100%);
+  padding:20px 52px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;
+  box-shadow:0 8px 32px rgba(124,77,189,.35);transition:box-shadow .3s,transform .2s;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,transparent 60%);border-radius:100px}
+.btn:hover{box-shadow:0 14px 48px rgba(124,77,189,.5);transform:translateY(-2px)}
+.btn-ghost{display:inline-block;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--violet-dark);
+  background:rgba(180,140,240,.1);padding:18px 44px;border-radius:100px;
+  border:1px solid rgba(180,140,240,.45);cursor:pointer;text-decoration:none;transition:all .25s}
+.btn-ghost:hover{background:var(--violet-dark);color:#fff;border-color:var(--violet-dark)}
+.microcopy{display:block;font-size:12px;color:var(--text-muted);margin-top:14px;font-weight:300;letter-spacing:.04em}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(245,240,252,.7);backdrop-filter:blur(20px) saturate(2);
+  -webkit-backdrop-filter:blur(20px) saturate(2);
+  border-bottom:1px solid rgba(200,170,240,.3)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--violet-dark);letter-spacing:.04em}
+.logo span{color:var(--gold)}
+.nav-btn{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--violet-dark);background:rgba(180,140,240,.15);
+  border:1px solid rgba(180,140,240,.4);padding:10px 22px;border-radius:100px;
+  cursor:pointer;transition:all .25s}
+.nav-btn:hover{background:var(--violet-dark);color:#fff;border-color:var(--violet-dark)}
+
+/* URGENCY */
+.urg{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.5);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(200,170,240,.45);padding:12px 24px;border-radius:100px;
+  font-size:13.5px;color:var(--text-mid);font-weight:300;margin-bottom:36px}
+.urg-dot{width:7px;height:7px;background:var(--violet);border-radius:50%;flex-shrink:0;
+  animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px}
+.hero-inner{text-align:center}
+.h1{font-size:clamp(44px,7.5vw,82px);font-weight:300;color:var(--text-dark);line-height:1.07;margin-bottom:10px;letter-spacing:-.02em}
+.h1 strong{font-weight:600;background:linear-gradient(135deg,var(--violet-dark) 0%,var(--lav-deep) 50%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h1-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,3vw,26px);font-weight:300;
+  color:var(--text-mid);font-style:italic;margin-bottom:36px}
+.hero-desc{font-size:18px;color:var(--text-mid);max-width:560px;margin:0 auto 52px;font-weight:300;line-height:1.8}
+.hero-desc strong{font-weight:600;color:var(--violet-dark)}
+
+.stats{display:flex;justify-content:center;gap:0;margin-top:64px;
+  border-top:1px solid rgba(160,120,220,.2);padding-top:48px;flex-wrap:wrap}
+.stat{padding:0 40px;text-align:center;border-right:1px solid rgba(160,120,220,.18)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;color:var(--violet-dark);line-height:1;display:block}
+.stat-l{font-size:11px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+@media(max-width:560px){.stat{padding:16px 20px;border-right:none;border-bottom:1px solid rgba(160,120,220,.15)}.stat:last-child{border-bottom:none}}
+
+/* MARQUEE */
+.mq-strip{padding:18px 0;background:linear-gradient(90deg,rgba(180,140,240,.12),rgba(200,160,255,.2),rgba(180,140,240,.12));
+  border-top:1px solid rgba(180,140,240,.22);border-bottom:1px solid rgba(180,140,240,.22);overflow:hidden}
+.mq-track{white-space:nowrap;animation:mq 24s linear infinite;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet-dark);font-weight:500}
+.mq-track span{margin:0 44px;opacity:.8}
+.mq-track span::before{content:'◆ ';font-size:6px;position:relative;top:-1px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION COMMON */
+.sec{padding:110px 0}
+.sec-alt{background:rgba(245,240,255,.18)}
+.sh{text-align:center;margin-bottom:56px}
+.sh h2{font-size:clamp(34px,5vw,56px);font-weight:300;color:var(--text-dark)}
+.sh p{font-size:17px;color:var(--text-muted);max-width:520px;margin:14px auto 0;font-weight:300}
+
+/* PAIN CARDS */
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{padding:36px 32px;background:rgba(255,255,255,.5);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);border:1px solid rgba(200,170,240,.4);border-radius:20px;
+  transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(130,90,200,.12)}
+.pc-icon{font-size:30px;margin-bottom:16px}
+.pc h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:10px;color:var(--text-dark)}
+.pc p{font-size:14px;color:var(--text-muted);line-height:1.7;font-weight:300}
+@media(max-width:580px){.pg2{grid-template-columns:1fr}}
+
+/* TABLE */
+.tw{overflow:hidden;border-radius:20px;border:1px solid rgba(200,170,240,.4);
+  background:rgba(255,255,255,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead tr{background:rgba(180,140,240,.1)}
+th{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-muted);padding:18px 20px;text-align:left;border-bottom:1px solid rgba(200,170,240,.3);font-weight:500}
+td{padding:16px 20px;border-bottom:1px solid rgba(200,170,240,.15);color:var(--text-mid);font-weight:300}
+tr:last-child td{border-bottom:none}
+.win{background:rgba(201,169,110,.08)}
+.win td:first-child{border-left:3px solid var(--gold);padding-left:17px}
+.sb{color:#c0392b;font-weight:600}.so{color:#e67e22;font-weight:600}.sg{color:#6d9e4f;font-weight:600}
+.br td:not(:first-child){filter:blur(6px);user-select:none}
+.bn{text-align:center;font-size:13px;color:var(--text-muted);margin-top:20px;font-style:italic}
+
+/* CALC */
+.calc{background:rgba(255,255,255,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(200,170,240,.4);border-radius:24px;padding:52px;margin-top:48px;position:relative;overflow:hidden}
+.calc::before{content:'СЦЕНАРИЙ №1';position:absolute;top:24px;right:28px;font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(200,170,240,.2)}
+.cr:last-of-type{border-bottom:none}
+.cr .l{font-size:15px;color:var(--text-muted);font-weight:300}
+.cr .v{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text-dark)}
+.cr .v.neg{color:#c0392b}.cr .v.gd{color:var(--gold)}
+.ct{margin-top:32px;padding:28px 32px;background:linear-gradient(135deg,rgba(201,169,110,.12),rgba(180,140,240,.12));
+  border:1px solid rgba(201,169,110,.35);border-radius:16px;display:flex;justify-content:space-between;align-items:center}
+.ct .l{font-size:14px;color:var(--text-mid);font-weight:400;line-height:1.5}
+.ct .v{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;color:var(--gold);line-height:1}
+
+/* OBJECTIONS */
+.ol{margin-top:52px;display:flex;flex-direction:column;gap:14px}
+.oi{background:rgba(255,255,255,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(200,170,240,.35);border-radius:18px;padding:34px 38px;
+  display:grid;grid-template-columns:36px 1fr;gap:24px;align-items:start;
+  transition:box-shadow .3s,transform .3s}
+.oi:hover{box-shadow:0 12px 40px rgba(130,90,200,.1);transform:translateY(-2px)}
+.on{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--lav);line-height:1.2}
+.oq{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin-bottom:8px;color:var(--text-dark)}
+.oa{font-size:14.5px;color:var(--text-muted);line-height:1.7;font-weight:300}
+
+/* TIMELINE */
+.tl{margin-top:56px}
+.ti{display:grid;grid-template-columns:56px 1fr;gap:28px;margin-bottom:10px;align-items:start;position:relative}
+.ti:not(:last-child)::after{content:'';position:absolute;left:27px;top:56px;bottom:-10px;width:1px;
+  background:linear-gradient(to bottom,rgba(160,120,220,.4),transparent)}
+.td{width:56px;height:56px;background:linear-gradient(135deg,var(--lav-deep),var(--violet));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;font-size:14px;font-weight:600;color:#fff;flex-shrink:0;
+  box-shadow:0 6px 24px rgba(130,90,200,.3)}
+.tb{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(200,170,240,.35);border-radius:16px;padding:28px 32px;margin-bottom:14px}
+.tb h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:8px;color:var(--text-dark)}
+.tb p{font-size:14.5px;color:var(--text-muted);font-weight:300}
+.tr-tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);
+  padding:5px 14px;border-radius:100px;background:rgba(201,169,110,.07)}
+
+/* FORK */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px}
+.fc{border-radius:24px;padding:44px 36px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.fb{background:rgba(255,255,255,.3);border:1px solid rgba(180,160,200,.3)}
+.fg2{background:linear-gradient(145deg,rgba(255,255,255,.65),rgba(245,235,255,.65));
+  border:1px solid rgba(201,169,110,.45);box-shadow:0 12px 48px rgba(130,90,200,.12)}
+.fl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:28px}
+.fb .fl{color:var(--text-muted)}.fg2 .fl{color:var(--gold)}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.fc li{font-size:15px;display:flex;gap:12px;align-items:start;color:var(--text-mid);font-weight:300;line-height:1.5}
+.fb li::before{content:'—';color:var(--text-muted);flex-shrink:0}
+.fg2 li::before{content:'✦';color:var(--gold);flex-shrink:0;font-size:10px;margin-top:4px}
+.fi{margin-top:32px;font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;
+  background:linear-gradient(135deg,var(--gold),var(--violet-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.fi small{display:block;font-family:'Jost',sans-serif;font-size:11px;color:var(--text-muted);
+  font-weight:400;-webkit-text-fill-color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+
+/* WHY FREE */
+.wf{padding:56px;text-align:center;background:rgba(255,255,255,.55);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);border:1px solid rgba(200,170,240,.45);border-radius:28px;
+  box-shadow:0 16px 64px rgba(130,90,200,.1)}
+.wf .bi{font-size:52px;margin-bottom:24px}
+.wf h2{font-size:clamp(28px,4vw,44px);font-weight:300;margin-bottom:20px;color:var(--text-dark)}
+.wf p{font-size:17px;color:var(--text-mid);max-width:560px;margin:0 auto;line-height:1.8;font-weight:300}
+.wf strong{font-weight:600;color:var(--violet-dark)}
+
+/* FORM */
+.form-card{background:rgba(255,255,255,.65);backdrop-filter:blur(28px) saturate(2);
+  -webkit-backdrop-filter:blur(28px) saturate(2);border:1px solid rgba(200,170,240,.5);
+  border-radius:28px;padding:60px 52px;max-width:520px;margin:0 auto;
+  box-shadow:0 20px 80px rgba(130,90,200,.15);position:relative;overflow:hidden}
+.form-card::before{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;
+  background:radial-gradient(circle,rgba(201,169,110,.15),transparent 70%);border-radius:50%}
+.form-card h2{font-size:36px;font-weight:300;margin-bottom:8px;color:var(--text-dark)}
+.form-card .sub{font-size:14px;color:var(--text-muted);font-weight:300;margin-bottom:40px;line-height:1.6}
+.field{margin-bottom:14px}
+.field input{width:100%;background:rgba(255,255,255,.8);border:1px solid rgba(180,140,240,.3);
+  color:var(--text-dark);font-family:'Jost',sans-serif;font-size:15px;font-weight:300;
+  padding:18px 22px;border-radius:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:var(--text-muted)}
+.field input:focus{border-color:var(--lav-deep);box-shadow:0 0 0 3px rgba(155,114,207,.12)}
+.guar{margin-top:24px;font-size:12.5px;color:var(--text-muted);line-height:1.7;text-align:center;font-weight:300}
+.guar strong{color:var(--text-mid);font-weight:500}
+
+/* FOOTER */
+footer{padding:36px 0;text-align:center;font-size:12px;color:var(--text-muted);
+  font-weight:300;border-top:1px solid rgba(180,140,240,.2)}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(20,10,40,.55);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);z-index:999;display:flex;align-items:center;
+  justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.mo.open{opacity:1;pointer-events:all}
+.mb{background:rgba(252,248,255,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(200,170,240,.55);border-radius:28px;padding:52px 48px;
+  max-width:480px;width:100%;text-align:center;
+  box-shadow:0 24px 80px rgba(100,60,180,.25);
+  transform:translateY(20px);transition:transform .35s;position:relative}
+.mo.open .mb{transform:translateY(0)}
+.mc{position:absolute;top:18px;right:22px;font-size:22px;color:var(--text-muted);
+  cursor:pointer;background:none;border:none;line-height:1;transition:color .2s}
+.mc:hover{color:var(--text-dark)}
+.mb .mi{font-size:52px;margin-bottom:20px}
+.mb h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--text-dark);margin-bottom:14px}
+.mb p{font-size:15px;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:36px}
+.mb p strong{font-weight:600;color:var(--violet-dark)}
+.tg-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,#229ed9,#1a7fb8);padding:20px 44px;border-radius:100px;
+  text-decoration:none;box-shadow:0 8px 28px rgba(34,158,217,.4);transition:box-shadow .25s,transform .2s}
+.tg-btn:hover{box-shadow:0 14px 40px rgba(34,158,217,.55);transform:translateY(-2px)}
+.tg-btn svg{width:20px;height:20px;flex-shrink:0}
+.mn{font-size:12px;color:var(--text-muted);margin-top:16px}
+
+/* FADE-UP */
+.fu{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+
+/* RULE */
+hr.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(160,120,220,.3),transparent);border:none;margin:0}
+</style>
+</head>
+<body>
+<div class="pg"></div>
+<div class="wrap">
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Gen<span>Off</span>On</div>
+  <button class="nav-btn" onclick="openModal()">Получить гайд</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="fu" style="transition-delay:.05s">
+        <div class="urg">
+          <div class="urg-dot"></div>
+          <span>Сейчас читают <strong>247 человек</strong> — некоторые станут вашими конкурентами</span>
+        </div>
+      </div>
+      <div class="fu" style="transition-delay:.15s">
+        <span class="eyebrow">Бесплатный гайд · GenOffOn · PDF · 47 страниц</span>
+        <h1 class="h1">Если ваш доход держится<br>на <strong>одной ножке</strong> —<br>он долго не простоит</h1>
+        <p class="h1-sub">9 способов сделать финансы устойчивыми</p>
+        <p class="hero-desc">Разобрали каждый по трём жёстким критериям. Один позволяет выйти на <strong>450 000 ₽ в первый месяц</strong> — без стартового капитала и опыта.</p>
+        <button class="btn" onclick="openModal()">Получить гайд бесплатно</button>
+        <span class="microcopy">Без спама · 30 секунд · Переход в Telegram-бот</span>
+      </div>
+      <div class="stats fu" style="transition-delay:.3s">
+        <div class="stat"><span class="stat-n">9</span><span class="stat-l">способов</span></div>
+        <div class="stat"><span class="stat-n">450к</span><span class="stat-l">прибыль в мес. №1</span></div>
+        <div class="stat"><span class="stat-n">30</span><span class="stat-l">дней до результата</span></div>
+        <div class="stat"><span class="stat-n">0 ₽</span><span class="stat-l">стоимость гайда</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-strip">
+  <div class="mq-track">
+    <span>Каждый день без второго источника дохода — упущенный день</span>
+    <span>Одна зарплата — одна точка отказа</span>
+    <span>Гайд бесплатный, но время — нет</span>
+    <span>Пока вы думаете, другие уже читают</span>
+    <span>Каждый день без второго источника дохода — упущенный день</span>
+    <span>Одна зарплата — одна точка отказа</span>
+    <span>Гайд бесплатный, но время — нет</span>
+    <span>Пока вы думаете, другие уже читают</span>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="sec">
+  <div class="container">
+    <div class="sh fu"><span class="eyebrow">Проблема</span><h2>Вы знаете это ощущение</h2><p>Деньги приходят раз в месяц. Любое «неловкое движение» — обнуляет всё.</p></div>
+    <div class="pg2">
+      <div class="pc fu"><div class="pc-icon">🧱</div><h3>Потолок на одной работе</h3><p>Ваш доход ограничен одним человеком — начальником. Он решает, сколько вы стоите.</p></div>
+      <div class="pc fu"><div class="pc-icon">⏱</div><h3>Деньги только пока вы работаете</h3><p>Заболели — не зарабатываете. Уволили — не зарабатываете. Это аренда времени, не доход.</p></div>
+      <div class="pc fu"><div class="pc-icon">😰</div><h3>Страх «вдруг что-то случится»</h3><p>Подушки безопасности нет. Любая внештатная ситуация — удар прямо в финансы.</p></div>
+      <div class="pc fu"><div class="pc-icon">🌀</div><h3>Тысячи советов — ни один не работает</h3><p>Большинство требуют миллион или не приносят свободы. Непонятно, кому верить.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- TABLE -->
+<section class="sec">
+  <div class="container">
+    <div class="sh fu"><span class="eyebrow">Честный анализ</span><h2>Правда, которую не скажут гуру</h2><p>9 способов — три жёстких фильтра. Результат ниже.</p></div>
+    <div class="tw fu">
+      <table>
+        <thead><tr><th>Способ</th><th>Стартовый капитал</th><th>Первые деньги</th><th>Потолок 450к+</th></tr></thead>
+        <tbody>
+          <tr><td>Работа по найму</td><td class="so">0 ₽</td><td class="sg">Сразу</td><td class="sb">✕ Нет</td></tr>
+          <tr><td>Франшиза</td><td class="sb">от 500 000 ₽</td><td class="sb">6–18 мес.</td><td class="so">Возможно</td></tr>
+          <tr class="win"><td><strong>★ Инфобизнес + МЛМ</strong></td><td class="sg">от 45 000 ₽</td><td class="sg">1–15 дней</td><td class="sg">✓ Да</td></tr>
+          <tr class="br"><td>Способ №4</td><td>— — —</td><td>— — —</td><td>— — —</td></tr>
+          <tr class="br"><td>Способ №5</td><td>— — —</td><td>— — —</td><td>— — —</td></tr>
+          <tr class="br"><td>Способы №6–9</td><td>— — —</td><td>— — —</td><td>— — —</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bn fu">Остальные 6 способов с расчётами — внутри гайда</p>
+    <div style="text-align:center;margin-top:36px" class="fu"><button class="btn-ghost" onclick="openModal()">Открыть таблицу целиком →</button></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- MATH -->
+<section class="sec">
+  <div class="container">
+    <div class="sh fu"><span class="eyebrow">Математика первого месяца</span><h2>Не история успеха. Просто цифры.</h2></div>
+    <div class="calc fu">
+      <div class="cr"><span class="l">Вложения (стартовый набор)</span><span class="v neg">−45 000 ₽</span></div>
+      <div class="cr"><span class="l">Продаж за месяц</span><span class="v">15 шт.</span></div>
+      <div class="cr"><span class="l">Средний чек</span><span class="v">33 000 ₽</span></div>
+      <div class="cr"><span class="l">Выручка</span><span class="v">495 000 ₽</span></div>
+      <div class="cr"><span class="l">Маржинальность</span><span class="v gd">90 %</span></div>
+      <div class="ct"><span class="l">Чистая прибыль<br><small style="font-weight:300;font-size:12px">за первый календарный месяц</small></span><span class="v">450 000 ₽</span></div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:13.5px;margin-top:20px;font-style:italic" class="fu">Внутри гайда — ещё 8 сценариев с аналогичными расчётами</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- OBJECTIONS -->
+<section class="sec">
+  <div class="container">
+    <div class="sh fu"><span class="eyebrow">Возражения</span><h2>Мы знаем, что вы думаете</h2></div>
+    <div class="ol">
+      <div class="oi fu"><span class="on">01</span><div><p class="oq">«У меня нет миллиона на свой бизнес»</p><p class="oa">В гайде есть способы, где стартовая сумма — как один поход в ресторан.</p></div></div>
+      <div class="oi fu"><span class="on">02</span><div><p class="oq">«Я не эксперт и не умею создавать курсы»</p><p class="oa">Вы узнаете, как продавать уже готовый продукт — без 6 месяцев на его создание.</p></div></div>
+      <div class="oi fu"><span class="on">03</span><div><p class="oq">«А вдруг это финансовая пирамида?»</p><p class="oa">В гайде — чёткий чеклист: как за 5 минут отличить легальный инфобизнес от сомнительных схем.</p></div></div>
+      <div class="oi fu"><span class="on">04</span><div><p class="oq">«Почему гайд бесплатный?»</p><p class="oa">Потому что нам нужны люди, которые готовы действовать. Гайд — это фильтр. Мы отбираем тех, с кем строим результат вместе.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- PLAN -->
+<section class="sec">
+  <div class="container">
+    <div class="sh fu"><span class="eyebrow">Что внутри</span><h2>30 дней. Пошагово. За руку.</h2><p>Гайд — это не вдохновение. Это инструкция.</p></div>
+    <div class="tl">
+      <div class="ti fu">
+        <div class="td">1</div>
+        <div class="tb"><h3>День 1 — Вход в систему</h3><p>Регистрация, доступ к готовой платформе, первый шаг. Занимает 30 минут.</p><span class="tr-tag">Вы уже внутри</span></div>
+      </div>
+      <div class="ti fu">
+        <div class="td">2</div>
+        <div class="tb"><h3>Дни 4–15 — Первые продажи</h3><p>Скрипты переговоров. Инструкции по поиску клиентов. Всё прописано — ничего не нужно придумывать.</p><span class="tr-tag">До 450 000 ₽ прибыли</span></div>
+      </div>
+      <div class="ti fu">
+        <div class="td">3</div>
+        <div class="tb"><h3>Дни 21–30 — Первые партнёры</h3><p>Структура начинает работать без вашего постоянного участия. Пассивный доход запущен.</p><span class="tr-tag">Пассивный доход запущен</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- FORK -->
+<section class="sec">
+  <div class="container">
+    <div class="sh fu"><span class="eyebrow">Выбор</span><h2>Через год — два сценария</h2><p>Разница между ними — одно сегодняшнее решение.</p></div>
+    <div class="fg">
+      <div class="fc fb fu"><div class="fl">Вариант А — не скачал</div><ul><li>Та же работа, тот же потолок</li><li>Один источник дохода</li><li>Один человек решает, сколько вы стоите</li><li>Ощущение, что время уходит</li></ul></div>
+      <div class="fc fg2 fu"><div class="fl">Вариант Б — скачал и сделал</div><ul><li>Несколько источников дохода</li><li>Структура работает без вас</li><li>Вы управляете активами, не временем</li></ul><div class="fi">от 1 500 000 ₽<small>среднемесячный доход к году</small></div></div>
+    </div>
+    <div style="text-align:center;margin-top:52px" class="fu">
+      <button class="btn" style="padding:22px 60px" onclick="openModal()">Я выбираю вариант Б →</button>
+      <span class="microcopy">Гайд бесплатный. Решение — ваше.</span>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- WHY FREE -->
+<section class="sec">
+  <div class="container">
+    <div class="wf fu">
+      <div class="bi">🎯</div>
+      <h2>Почему гайд бесплатный?</h2>
+      <p>Потому что нам не нужны все подряд. <strong>Нам нужны люди, которые готовы действовать.</strong> Гайд — это фильтр. Мы отбираем тех, с кем будем строить результат вместе. Прочитайте и сами поймёте — ваш это путь или нет.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- FORM -->
+<section class="sec" id="form">
+  <div class="container">
+    <div class="form-card fu">
+      <h2>Получить гайд</h2>
+      <p class="sub">PDF · 47 страниц · Расчёты, скрипты, план на 30 дней</p>
+      <div class="field"><input type="text" id="fn" placeholder="Ваше имя"></div>
+      <div class="field"><input type="text" id="fc" placeholder="Email или номер телефона"></div>
+      <button class="btn" style="width:100%;padding:22px;font-size:13px;border-radius:14px" onclick="handleSubmit()">Скачать гайд (PDF)</button>
+      <p class="guar"><strong>Честная гарантия:</strong> если внутри вы не найдёте хотя бы 3 способа, которые можно применить завтра без больших вложений — просто закройте файл. Вы ничего не потеряли.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container">© 2025 GenOffOn · Все права защищены · Информация носит ознакомительный характер</div></footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="mo" id="modal" onclick="overlayClose(event)">
+  <div class="mb">
+    <button class="mc" onclick="closeModal()">×</button>
+    <div class="mi">✨</div>
+    <h3>Гайд ждёт вас<br>в Telegram-боте</h3>
+    <p>Вы переходите в официальный бот проекта <strong>GenOffOn</strong>. Там вы найдёте гайд «9 способов заработка», техники достижения результата и поддержку команды — всё совершенно бесплатно.</p>
+    <a href="https://t.me/GenOffOn_bot" target="_blank" rel="noopener" class="tg-btn">
+      <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.877l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.958.682z"/></svg>
+      Перейти в Telegram-бот
+    </a>
+    <p class="mn">Открывается в Telegram · Бесплатно · @GenOffOn_bot</p>
+  </div>
+</div>
+
+<script>
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+function overlayClose(e){if(e.target===document.getElementById('modal'))closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()})
+function handleSubmit(){
+  const n=document.getElementById('fn'),c=document.getElementById('fc')
+  if(!n.value.trim()){n.style.borderColor='#c0392b';setTimeout(()=>n.style.borderColor='',2000);return}
+  if(!c.value.trim()){c.style.borderColor='#c0392b';setTimeout(()=>c.style.borderColor='',2000);return}
+  openModal()
+}
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:0.1})
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el))
+</script>
+</body>
+</html>
